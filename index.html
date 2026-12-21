@@ -1666,7 +1666,11 @@
         'Germaniyada kiber xavfsizlik': ['Cyber security in Germany', 'Кибербезопасность в Германии'], "Universitetga o'qishga kirish.": ['Getting into university.', 'Поступление в университет.'],
         "Bog'lanamiz": ["Let's get in touch", 'Свяжемся'], "Hamkorlik, maslahat yoki oddiy suhbat uchun yozing.": ['Write to me for collaboration, advice or just a chat.', 'Пишите для сотрудничества, совета или просто поболтать.'],
         'Sevimli musiqalarim': ['My favorite music', 'Моя любимая музыка'], "Hozir tez-tez tinglaydigan qo'shiqlarim.": ['Songs I listen to most these days.', 'Песни, которые часто слушаю сейчас.'],
-        "· Ko'rishlar:": ['· Views:', '· Просмотры:']
+        "· Ko'rishlar:": ['· Views:', '· Просмотры:'],
+        'Fayzulloh': ['Fayzulloh', 'Файзулло'],
+        '© 2026 Fayzulloh Shukurov': ['© 2026 Fayzulloh Shukurov', '© 2026 Файзулло Шукуров'],
+        'PORTFOLIO': ['PORTFOLIO', 'ПОРТФОЛИО'],
+        'Email': ['Email', 'Эл. почта']
       };
       var META = {
         uz: ['Fayzulloh Shukurov | Kiber xavfsizlik', "Fayzulloh Shukurov: kiber xavfsizlik yo'nalishidagi o'quvchi, frontend, nemis va ingliz tillari. Loyihalar: AgroServ, Ta'limIjro, @makmonitoring_bot, anonim baholash."],
@@ -1679,10 +1683,27 @@
         var v = nd.nodeValue, m = v.match(/^(\s*)([\s\S]*?)(\s*)$/), t = m ? m[2].replace(/\s+/g, ' ') : '';
         if (t && D[t]) nodes.push([nd, m[1], t, m[3]]);
       }
+      var LX = { uz: 0, en: 1, ru: 2 };
+      var LBL = {
+        play: { uz: 'Ijro etish', en: 'Play', ru: 'Воспроизвести' },
+        pause: { uz: "To'xtatish", en: 'Pause', ru: 'Пауза' }
+      };
+      var ATTR = [
+        ['#ls', 'aria-label', ['Til', 'Language', 'Язык']],
+        ['#tg', 'aria-label', ["Yorug' va qorong'i rejim", 'Light and dark mode', 'Светлый и тёмный режим']],
+        ['#mb', 'aria-label', ['Menyu', 'Menu', 'Меню']],
+        ['.fr', 'aria-label', ['Fayzulloh Shukurov rasmi', 'Photo of Fayzulloh Shukurov', 'Фото Файзулло Шукурова']],
+        ['#seek', 'aria-label', ['Vaqt', 'Time', 'Время']],
+        ['#prev', 'aria-label', ["Oldingi qo'shiq", 'Previous song', 'Предыдущая песня']],
+        ['#next', 'aria-label', ["Keyingi qo'shiq", 'Next song', 'Следующая песня']]
+      ];
       var ls = document.getElementById('ls'), md = document.querySelector('meta[name="description"]');
       function setLang(l) {
         document.documentElement.lang = l;
         nodes.forEach(function (a) { a[0].nodeValue = a[1] + (l === 'uz' ? a[2] : (D[a[2]][l === 'en' ? 0 : 1] || a[2])) + a[3]; });
+        ATTR.forEach(function (a) { var el = document.querySelector(a[0]); if (el) el.setAttribute(a[1], a[2][LX[l]]); });
+        var pl = document.getElementById('play'); if (pl) pl.setAttribute('aria-label', ((pl.getAttribute('data-on') === '1') ? LBL.pause : LBL.play)[l] || LBL.play.uz);
+        var pm = document.getElementById('pmsg'); if (pm && pm.textContent && typeof MS !== 'undefined') msg(true);
         words = W[l]; wi = 0; ci = 0; del = false; if (rm) ty.textContent = words[0];
         if (META[l]) { document.title = META[l][0]; if (md) md.content = META[l][1]; }
         ls.value = l;
@@ -1698,7 +1719,7 @@
       var MS = { uz: "Audio fayl topilmadi. Qo'shiq faylini music/ papkasiga joylang.", en: 'Audio file not found. Put the song file in the music/ folder.', ru: 'Аудиофайл не найден. Поместите файл песни в папку music/.' };
       function fmt(s) { if (!isFinite(s)) return '--:--'; var m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + (r < 10 ? '0' : '') + r; }
       function msg(on) { $('pmsg').textContent = on ? (MS[document.documentElement.lang] || MS.uz) : ''; }
-      function pst(on) { $('disc').classList.toggle('on', on); $('bars').classList.toggle('on', on); $('play').innerHTML = on ? IU : IP; }
+      function pst(on) { $('disc').classList.toggle('on', on); $('bars').classList.toggle('on', on); $('play').innerHTML = on ? IU : IP; $('play').setAttribute('data-on', on ? '1' : '0'); var l = document.documentElement.lang; $('play').setAttribute('aria-label', (on ? LBL.pause : LBL.play)[l] || LBL.play.uz); }
       var tks = $('tks');
       TRACKS.forEach(function (T, i) {
         var b = document.createElement('button'); b.className = 'tk'; b.type = 'button';
