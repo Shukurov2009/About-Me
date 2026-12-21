@@ -1612,8 +1612,8 @@
       var h = document.querySelector('header');
       addEventListener('scroll', function () { h.classList.toggle('sc', scrollY > 10); }, { passive: true });
 
-      var W = { uz: ['kiber xavfsizlik', 'frontend', 'nemis tili', 'Germaniya'], en: ['cyber security', 'frontend', 'German language', 'Germany'], ru: ['кибербезопасность', 'фронтенд', 'немецкий язык', 'Германия'] }, words = W.uz, wi = 0, ci = 0, del = false, ty = document.getElementById('ty');
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var W = { uz: ['kiber xavfsizlik', 'frontend', 'nemis tili', 'Germaniya'], en: ['cyber security', 'frontend', 'German language', 'Germany'], ru: ['кибербезопасность', 'фронтенд', 'немецкий язык', 'Германия'] }, words = W.uz, wi = 0, ci = 0, del = false, ty = document.getElementById('ty'), rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!rm) {
         (function tick() {
           var w = words[wi]; ci += del ? -1 : 1; ty.textContent = w.slice(0, ci);
           var d = del ? 45 : 90; if (!del && ci === w.length) { del = true; d = 1400; } else if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; d = 300; }
@@ -1665,18 +1665,26 @@
         'Nemis tili va matematika': ['German and mathematics', 'Немецкий и математика'], "Kurslarga qatnayman, AgroServ ustida ishlayman.": ['I attend courses and work on AgroServ.', 'Хожу на курсы и работаю над AgroServ.'],
         'Germaniyada kiber xavfsizlik': ['Cyber security in Germany', 'Кибербезопасность в Германии'], "Universitetga o'qishga kirish.": ['Getting into university.', 'Поступление в университет.'],
         "Bog'lanamiz": ["Let's get in touch", 'Свяжемся'], "Hamkorlik, maslahat yoki oddiy suhbat uchun yozing.": ['Write to me for collaboration, advice or just a chat.', 'Пишите для сотрудничества, совета или просто поболтать.'],
-        'Sevimli musiqalarim': ['My favorite music', 'Моя любимая музыка'], "Hozir tez-tez tinglaydigan qo'shiqlarim.": ['Songs I listen to most these days.', 'Песни, которые часто слушаю сейчас.']
+        'Sevimli musiqalarim': ['My favorite music', 'Моя любимая музыка'], "Hozir tez-tez tinglaydigan qo'shiqlarim.": ['Songs I listen to most these days.', 'Песни, которые часто слушаю сейчас.'],
+        "· Ko'rishlar:": ['· Views:', '· Просмотры:']
+      };
+      var META = {
+        uz: ['Fayzulloh Shukurov | Kiber xavfsizlik', "Fayzulloh Shukurov: kiber xavfsizlik yo'nalishidagi o'quvchi, frontend, nemis va ingliz tillari. Loyihalar: AgroServ, Ta'limIjro, @makmonitoring_bot, anonim baholash."],
+        en: ['Fayzulloh Shukurov | Cyber security', 'Fayzulloh Shukurov: a student focused on cyber security, frontend, German and English. Projects: AgroServ, Ta\'limIjro, @makmonitoring_bot, anonymous rating.'],
+        ru: ['Файзулло Шукуров | Кибербезопасность', 'Файзулло Шукуров: ученик, увлечённый кибербезопасностью, фронтендом, немецким и английским языками. Проекты: AgroServ, Ta\'limIjro, @makmonitoring_bot, анонимное оценивание.']
       };
       var nodes = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nd;
       while (nd = tw.nextNode()) {
         var pe = nd.parentNode; if (pe.id === 'ty' || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(pe.tagName)) continue;
-        var v = nd.nodeValue, t = v.trim(); if (t && D[t]) { var k = v.indexOf(t); nodes.push([nd, v.slice(0, k), t, v.slice(k + t.length)]); }
+        var v = nd.nodeValue, m = v.match(/^(\s*)([\s\S]*?)(\s*)$/), t = m ? m[2].replace(/\s+/g, ' ') : '';
+        if (t && D[t]) nodes.push([nd, m[1], t, m[3]]);
       }
-      var ls = document.getElementById('ls');
+      var ls = document.getElementById('ls'), md = document.querySelector('meta[name="description"]');
       function setLang(l) {
         document.documentElement.lang = l;
-        nodes.forEach(function (a) { a[0].nodeValue = a[1] + (l === 'uz' ? a[2] : D[a[2]][l === 'en' ? 0 : 1]) + a[3]; });
-        words = W[l]; wi = 0; ci = 0; del = false;
+        nodes.forEach(function (a) { a[0].nodeValue = a[1] + (l === 'uz' ? a[2] : (D[a[2]][l === 'en' ? 0 : 1] || a[2])) + a[3]; });
+        words = W[l]; wi = 0; ci = 0; del = false; if (rm) ty.textContent = words[0];
+        if (META[l]) { document.title = META[l][0]; if (md) md.content = META[l][1]; }
         ls.value = l;
         try { localStorage.setItem('lang', l); } catch (e) { }
       }
