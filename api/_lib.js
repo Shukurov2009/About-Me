@@ -49,7 +49,14 @@ async function diag() {
     } catch (e) { L.push('Redis: XATO. ' + e.message); }
   }
   L.push('Ruxsat berilgan domenlar: ' + (ALLOW.length ? ALLOW.join(', ') : "YO'Q (Hostra'dan tashrif sanalmaydi)"));
-  L.push('GitHub: ' + (E.GITHUB_REPO && E.GITHUB_TOKEN ? 'bor (' + E.GITHUB_REPO + ')' : "YO'Q"));
+  L.push('GitHub repo: ' + (E.GITHUB_REPO || "YO'Q"), 'GitHub token: ' + (E.GITHUB_TOKEN ? 'bor' : "YO'Q"));
+  if (E.GITHUB_REPO && E.GITHUB_TOKEN) {
+    try {
+      const r = await fetch('https://api.github.com/repos/' + E.GITHUB_REPO, { headers: { Authorization: 'Bearer ' + E.GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-bot' } });
+      let j = null; try { j = await r.json(); } catch (e) { }
+      L.push('GitHub token tekshiruvi: ' + (r.ok ? 'ishlayapti (200)' : 'XATO ' + r.status + (j && j.message ? ' — ' + j.message : '')));
+    } catch (e) { L.push('GitHub token tekshiruvi: XATO. ' + e.message); }
+  }
   L.push('Hostra yangilash: ' + (E.HOSTRA_DEPLOY_URL && E.HOSTRA_SECRET ? 'sozlangan' : "YO'Q"));
   L.push('Bot tokeni: ' + (T ? 'bor' : "YO'Q"), 'Owner ID: ' + (OWNER ? 'bor' : "YO'Q"));
   return L.join('\n');

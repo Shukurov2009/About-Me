@@ -21,24 +21,44 @@ async function syncHostra(wait) {
 }
 
 // ---------- GitHub ----------
+const ghH = () => ({ Authorization: 'Bearer ' + GT, Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-bot', 'Content-Type': 'application/json' });
 const gh = (p, o = {}) => fetch(
   'https://api.github.com/repos/' + REPO + '/contents/' + p + (o.method && o.method !== 'GET' ? '' : '?ref=' + BR),
-  { ...o, headers: { Authorization: 'Bearer ' + GT, Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-bot', 'Content-Type': 'application/json' } }
+  { ...o, headers: ghH() }
 );
+async function ghErr(r) {
+  let m = ''; try { const j = await r.json(); m = j && j.message ? j.message : ''; } catch (e) { }
+  if (r.status === 401) return new Error("GitHub 401: token yaroqsiz yoki muddati tugagan. Vercel'da GITHUB_TOKEN ni yangilang" + (m ? ' (' + m + ')' : ''));
+  if (r.status === 403) return new Error('GitHub 403: token ruxsati yetarli emas yoki limit tugagan' + (m ? ' (' + m + ')' : ''));
+  return new Error('GitHub ' + r.status + (m ? ': ' + m : ''));
+}
+async function ghCheck() {
+  if (!REPO || !GT) return { ok: false, status: 0, error: 'GITHUB_REPO yoki GITHUB_TOKEN sozlanmagan' };
+  try {
+    const r = await fetch('https://api.github.com/repos/' + REPO, { headers: ghH() });
+    let message = ''; try { const j = await r.json(); message = j && j.message ? j.message : ''; } catch (e) { }
+    if (r.ok) return { ok: true, status: r.status };
+    return { ok: false, status: r.status, message, hint: r.status === 401 ? "GITHUB_TOKEN yaroqsiz yoki muddati tugagan" : r.status === 403 ? "Token ruxsati yetarli emas yoki limit tugagan" : r.status === 404 ? "Repo topilmadi yoki token ruxsati yo'q" : '' };
+  } catch (e) { return { ok: false, status: 0, error: e.message }; }
+}
 async function getF(p) {
   const r = await gh(p);
   if (r.status === 404) return null;
-  if (!r.ok) throw new Error('GitHub ' + r.status);
+  if (!r.ok) throw await ghErr(r);
   return r.json();
 }
 async function putF(p, buf, msg, sha) {
   const r = await gh(p, { method: 'PUT', body: JSON.stringify({ message: msg, content: buf.toString('base64'), branch: BR, sha }) });
-  if (!r.ok) throw new Error('GitHub ' + r.status + ': ' + (await r.text()).slice(0, 140));
+  if (!r.ok) throw await ghErr(r);
   dirty = true;
 }
 async function delF(p, msg) {
   const f = await getF(p);
-  if (f) { await gh(p, { method: 'DELETE', body: JSON.stringify({ message: msg, sha: f.sha, branch: BR }) }); dirty = true; }
+  if (f) {
+    const r = await gh(p, { method: 'DELETE', body: JSON.stringify({ message: msg, sha: f.sha, branch: BR }) });
+    if (!r.ok) throw await ghErr(r);
+    dirty = true;
+  }
 }
 
 // ---------- Sayt ma'lumotlari (index.html ichidagi DATA bloki) ----------
@@ -164,8 +184,8 @@ async function handle(m) {
 
 module.exports = async (req, res) => {
   const E = process.env;
-  if (req.method === 'GET') { // brauzerda tekshirish uchun: faqat true/false ko'rsatadi, qiymatlarni emas
-    return res.status(200).json({ bot_token: !!E.BOT_TOKEN, owner_id: !!E.OWNER_ID, webhook_secret: !!E.WEBHOOK_SECRET, github: !!(E.GITHUB_REPO && E.GITHUB_TOKEN), redis: !!(E.UPSTASH_REDIS_REST_URL || E.KV_REST_API_URL), hostra: !!(E.HOSTRA_DEPLOY_URL && E.HOSTRA_SECRET) });
+  if (req.method === 'GET') { // brauzerda tekshirish uchun: faqat true/false va GitHub holati ko'rsatiladi, maxfiy qiymatlar emas
+    return res.status(200).json({ bot_token: !!E.BOT_TOKEN, owner_id: !!E.OWNER_ID, webhook_secret: !!E.WEBHOOK_SECRET, github: !!(E.GITHUB_REPO && E.GITHUB_TOKEN), github_check: await ghCheck(), redis: !!(E.UPSTASH_REDIS_REST_URL || E.KV_REST_API_URL), hostra: !!(E.HOSTRA_DEPLOY_URL && E.HOSTRA_SECRET) });
   }
   if (!E.WEBHOOK_SECRET || req.headers['x-telegram-bot-api-secret-token'] !== E.WEBHOOK_SECRET) return res.status(401).end();
   const m = (req.body || {}).message;
