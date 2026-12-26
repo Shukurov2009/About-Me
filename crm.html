@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DDLC Education CRM — Case Study | Fayzulloh Shukurov</title>
+  <meta name="description" content="Case study of DDLC Education CRM: a pilot-ready education center platform with a public website, admin CRM, teacher and student portals — built with React, TypeScript, Node.js, and Neon Postgres.">
+  <meta name="author" content="Fayzulloh Shukurov">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070910">
+  <link rel="canonical" href="https://about-me-kohl-theta.vercel.app/crm">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fayzulloh Shukurov — Portfolio">
+  <meta property="og:title" content="DDLC Education CRM — Case Study | Fayzulloh Shukurov">
+  <meta property="og:description" content="A pilot-ready CRM for an education center: public website, admin back office, teacher and student portals on one shared API and Neon Postgres database.">
+  <meta property="og:url" content="https://about-me-kohl-theta.vercel.app/crm">
+  <meta property="og:image" content="https://about-me-kohl-theta.vercel.app/assets/img/projects/ddlc-crm.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="DDLC Education CRM public website homepage">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DDLC Education CRM — Case Study">
+  <meta name="twitter:description" content="Pilot-ready education center CRM: public website, admin panel, and teacher and student portals on one shared backend.">
+  <meta name="twitter:image" content="https://about-me-kohl-theta.vercel.app/assets/img/projects/ddlc-crm.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "DDLC Education CRM",
+    "headline": "DDLC Education CRM — Case Study",
+    "description": "A pilot-ready education center CRM with a public website, admin back office, and teacher and student portals, built with React, TypeScript, Node.js, and Neon Postgres.",
+    "url": "https://about-me-kohl-theta.vercel.app/crm",
+    "image": "https://about-me-kohl-theta.vercel.app/assets/img/projects/ddlc-crm.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Fayzulloh Shukurov",
+      "url": "https://about-me-kohl-theta.vercel.app/"
+    },
+    "about": "Education management software",
+    "keywords": "CRM, Education Management, React, TypeScript, Node.js, Neon Postgres, Vercel"
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/#top" aria-label="Fayzulloh Shukurov — back to homepage">
+        <span class="brand-mark" aria-hidden="true">FS</span>
+        <span class="brand-text">
+          <span class="brand-name">Fayzulloh Shukurov</span>
+          <span class="brand-role">Web Developer</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#about">About</a>
+        <a href="/#services">Services</a>
+        <a href="/#projects">Projects</a>
+        <a class="is-active" href="/crm" aria-current="page">CRM</a>
+        <a href="/#stack">Stack</a>
+        <a href="/#process">Process</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-cta" href="/#contact">Let's talk
+          <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <nav class="mobile-nav" aria-label="Mobile primary">
+        <a href="/#about">About <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a href="/#services">Services <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a href="/#projects">Projects <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="is-active" href="/crm" aria-current="page">CRM case study <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a href="/#stack">Tech stack <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a href="/#process">Work process <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="btn btn--primary btn--block" href="/#contact">Contact me
+          <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <p class="mobile-note">Websites · Web apps · CRM · Remote worldwide</p>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Case hero -->
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="/#projects">Projects</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">DDLC Education CRM</span>
+        </nav>
+
+        <div class="case-hero-grid">
+          <div>
+            <div class="case-badges">
+              <span class="status-pill status-pill--pilot">Pilot-ready web app</span>
+              <span class="status-pill">Desktop edition in preparation</span>
+              <span class="status-pill">Education management</span>
+            </div>
+            <h1 id="case-title">DDLC Education <span class="serif">CRM</span></h1>
+            <p class="lead case-lead">A complete CRM for an education center: a public website, an admin back office, and teacher and student portals — built on one shared database and API, and prepared for pilot testing.</p>
+            <div class="case-actions">
+              <a class="btn btn--primary btn--lg" href="https://ddlc-crm.vercel.app/" target="_blank" rel="noopener noreferrer">Visit public website
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="https://ddlc-admin.vercel.app/admin/login" target="_blank" rel="noopener noreferrer">Open admin login
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+            <p class="case-note">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+              <span>The admin data is login-protected. The public website and the admin login screen are open to visit; demo credentials are not published.</span>
+            </p>
+          </div>
+
+          <div class="case-visual">
+            <a class="crm-shot-main" href="https://ddlc-crm.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the DDLC Education public website in a new tab">
+              <img src="/assets/img/projects/ddlc-crm.jpg" width="1440" height="900" alt="DDLC Education public website homepage with a dark navy hero and a multilingual course selector" fetchpriority="high" decoding="async">
+            </a>
+            <span class="crm-float" aria-hidden="true">Web + Desktop</span>
+            <a class="crm-shot-sub" href="https://ddlc-admin.vercel.app/admin/login" target="_blank" rel="noopener noreferrer" aria-label="Open the DDLC CRM admin login page in a new tab">
+              <img src="/assets/img/projects/ddlc-admin-login.jpg" width="1440" height="900" alt="DDLC CRM admin panel login screen" loading="lazy" decoding="async">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case facts strip -->
+    <div class="case-facts-wrap">
+      <div class="container">
+        <dl class="case-facts">
+          <div class="case-fact">
+            <dt>Role</dt>
+            <dd>Product design, full-stack development, deployment</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Status</dt>
+            <dd>Pilot-ready web application</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Desktop edition</dt>
+            <dd>In preparation — details to be announced</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Core stack</dt>
+            <dd>React · TypeScript · Node.js · Neon Postgres</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- 01 Overview -->
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">01</span>Overview</p>
+            <h2 class="section-title" id="overview-title">One system for a <span class="serif">growing education center.</span></h2>
+          </div>
+          <p class="lead">DDLC Education CRM replaces scattered spreadsheets and chat threads with a single product: a public website that brings in applications, and a back office that runs the center behind it.</p>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-copy reveal">
+            <p>DDLC Education CRM is a full-stack management platform for an education center. It combines four connected experiences in one product: a <strong>public website</strong>, an <strong>admin CRM</strong>, a <strong>teacher portal</strong>, and a <strong>student portal</strong>.</p>
+            <p>The public website presents the center's courses, branches, teachers, and news, and collects online applications. Those applications land directly in the admin panel, where staff filter them, update their status, add comments, and convert them into students assigned to a group.</p>
+            <p>Teachers get their own workspace for groups, applications, and homework, while students see their group, teacher, classmates, assignments, and center news. Every interface reads and writes through the same REST API and Neon Postgres database.</p>
+          </div>
+
+          <aside class="reveal" aria-label="Project facts" style="--reveal-delay:80ms">
+            <div class="facts-card">
+              <div class="fact">
+                <span class="fact-label">Product</span>
+                <span class="fact-value">Public website + admin CRM + teacher and student portals</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">Roles</span>
+                <span class="fact-value">Visitors, admins, teachers, students</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">Languages</span>
+                <span class="fact-value">Uzbek, Russian, English</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">API</span>
+                <span class="fact-value">Node.js 24 · TypeScript · Zod · serverless function</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">Database</span>
+                <span class="fact-value">Neon Postgres with auto-applied schema</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">Hosting</span>
+                <span class="fact-value">Vercel — two projects from one repository</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Problem & users -->
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">02</span>Problem &amp; users</p>
+            <h2 class="section-title" id="problem-title">Built around the people who <span class="serif">run the center.</span></h2>
+          </div>
+          <p class="lead">An education center juggles applications, enrollment, schedules, attendance, and payments at the same time. Each role needs a different slice of that picture — and a simple way to act on it.</p>
+        </div>
+
+        <p class="lead problem-intro reveal">Applications arrive through messages and paper, student records live in spreadsheets, and attendance and payments are reconciled by hand. The goal was to give every role a clear, secure workspace on shared data — without exposing the admin panel to the public.</p>
+
+        <div class="user-grid">
+          <article class="user-card reveal">
+            <span class="user-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            <h3>Visitors &amp; applicants</h3>
+            <p>Browse courses, teachers, branches, and news without an account — then send an application online with just a name, phone number, course, and branch.</p>
+          </article>
+
+          <article class="user-card reveal" style="--reveal-delay:60ms">
+            <span class="user-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"/></svg>
+            </span>
+            <h3>Administrators</h3>
+            <p>Manage applications, students, groups, teachers, attendance, payments, and content from one back office, with dashboard KPIs and a monthly revenue chart.</p>
+          </article>
+
+          <article class="user-card reveal" style="--reveal-delay:120ms">
+            <span class="user-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <h3>Teachers</h3>
+            <p>Sign in to see assigned groups, review pending applications, create student logins in bulk, and post homework with due dates for each group.</p>
+          </article>
+
+          <article class="user-card reveal" style="--reveal-delay:180ms">
+            <span class="user-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            </span>
+            <h3>Students</h3>
+            <p>Open a personal cabinet with their group, teacher profile, classmates, homework, center news, and contact details — from any device.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 03 Architecture -->
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">03</span>Architecture</p>
+            <h2 class="section-title" id="architecture-title">Clean layers, <span class="serif">one source of truth.</span></h2>
+          </div>
+          <p class="lead">A clear split between the interfaces, the API, and the database keeps the system understandable and lets the public website and admin panel deploy independently.</p>
+        </div>
+
+        <div class="arch-flow">
+          <div class="arch-node reveal">
+            <span class="arch-kicker">Clients</span>
+            <h3>Role-based web apps</h3>
+            <p>One React 18 + TypeScript codebase builds both the public website and the admin panel, with Tailwind CSS for UI, i18next for UZ / RU / EN, React Router, Zustand, and React Hook Form + Zod for forms.</p>
+            <div class="chip-row">
+              <span class="chip">Public website</span><span class="chip">Admin panel (separate build)</span><span class="chip">Teacher portal</span><span class="chip">Student portal</span>
+            </div>
+          </div>
+
+          <div class="arch-connector" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+
+          <div class="arch-node reveal" style="--reveal-delay:70ms">
+            <span class="arch-kicker">API</span>
+            <h3>Node.js 24 REST API</h3>
+            <p>A TypeScript API built on <code>node:http</code> with Zod request validation. Passwords are hashed with scrypt, and random session tokens are stored only as SHA-256 hashes with a 30-day lifetime.</p>
+            <div class="chip-row">
+              <span class="chip">REST /api/v1</span><span class="chip">Zod validation</span><span class="chip">Role &amp; portal guards</span><span class="chip">scrypt + hashed sessions</span>
+            </div>
+          </div>
+
+          <div class="arch-connector" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+
+          <div class="arch-node reveal" style="--reveal-delay:140ms">
+            <span class="arch-kicker">Data</span>
+            <h3>Neon Postgres</h3>
+            <p>A pooled Postgres database stores catalog, people, groups, applications, attendance, payments, news, and sessions. The schema is created and migrated automatically on the first request, alongside seed logic for the main admin and starter catalog.</p>
+            <div class="chip-row">
+              <span class="chip">pg driver</span><span class="chip">Auto-applied schema</span><span class="chip">Pooled connection</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-desktop reveal">
+          <span class="stack-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </span>
+          <div class="arch-desktop-body">
+            <h3>Desktop edition <span class="status-pill status-pill--pilot">In preparation</span></h3>
+            <p>Alongside the web application, a desktop edition of DDLC CRM is being prepared for pilot testing. Its technical stack, supported platforms, and public demo link are not published yet — they will be added here when available.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Web application -->
+    <section class="section" id="web" aria-labelledby="web-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">04</span>Web application</p>
+            <h2 class="section-title" id="web-title">A public website and a <span class="serif">private back office.</span></h2>
+          </div>
+          <p class="lead">Two builds from one repository: the public site on <strong>ddlc-crm.vercel.app</strong> and the admin panel on <strong>ddlc-admin.vercel.app</strong>. The public site has no admin link and no admin UI.</p>
+        </div>
+
+        <div class="shots-grid">
+          <figure class="shot reveal">
+            <div class="shot-frame">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ddlc-crm.vercel.app</span>
+              </div>
+              <img class="shot-img" src="/assets/img/projects/ddlc-crm.jpg" width="1440" height="900" alt="DDLC Education public website homepage with a dark navy hero and course search" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="shot-cap"><strong>Public website — homepage</strong>Hero, course finder, teachers, branches, latest news, and an apply call to action — open to everyone without a login.</figcaption>
+          </figure>
+
+          <figure class="shot reveal" style="--reveal-delay:80ms">
+            <div class="shot-frame">
+              <div class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url"><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ddlc-crm.vercel.app/courses</span>
+              </div>
+              <img class="shot-img" src="/assets/img/projects/ddlc-courses.jpg" width="1440" height="900" alt="DDLC Education courses page listing programs with monthly prices and an apply button" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="shot-cap"><strong>Courses &amp; pricing</strong>Every course loads from the API with its direction and monthly price, and visitors can apply straight from the catalog.</figcaption>
+          </figure>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card reveal">
+            <h3>Public website</h3>
+            <p>Everything a prospective student needs before applying, in three languages.</p>
+            <ul class="feature-list">
+              <li>Courses catalog with monthly prices</li>
+              <li>Teachers with their group counts</li>
+              <li>Branches with address, hours, and Google Maps</li>
+              <li>News list and online application form</li>
+              <li>Language switcher (UZ / RU / EN) and mobile menu</li>
+            </ul>
+          </article>
+
+          <article class="info-card reveal" style="--reveal-delay:70ms">
+            <h3>Admin CRM</h3>
+            <p>The operational back office, on its own admin domain behind a login.</p>
+            <ul class="feature-list">
+              <li>Dashboard with KPIs, revenue chart, and recent applications</li>
+              <li>Applications with filters, inline status, comments, and group assignment</li>
+              <li>Students, groups, teachers, attendance, and monthly payments</li>
+              <li>Branches, courses, news, and JSON data export</li>
+              <li>Admin management (up to 5 admins) and settings</li>
+            </ul>
+          </article>
+
+          <article class="info-card reveal" style="--reveal-delay:140ms">
+            <h3>Portals &amp; access</h3>
+            <p>Role-based entry for staff and students, with admin kept separate.</p>
+            <ul class="feature-list">
+              <li>Teacher workspace for groups, applications, bulk student logins, and homework</li>
+              <li>Student cabinet with group, teacher, classmates, homework, and news</li>
+              <li>Admins sign in only through the separate admin domain</li>
+              <li>No admin link or admin UI on the public site</li>
+              <li>Password change and 30-day sessions</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 05 Desktop edition -->
+    <section class="section" id="desktop" aria-labelledby="desktop-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">05</span>Desktop edition</p>
+            <h2 class="section-title" id="desktop-title">A desktop companion, <span class="serif">in preparation.</span></h2>
+          </div>
+          <p class="lead">DDLC CRM is designed as a web + desktop product. The web application is built and pilot-ready; the desktop edition is being prepared for pilot testing alongside it.</p>
+        </div>
+
+        <div class="desktop-panel reveal">
+          <div class="desktop-copy">
+            <span class="placeholder-label">Web + desktop</span>
+            <h3>DDLC CRM for desktop</h3>
+            <p>The desktop edition of DDLC CRM is being prepared for pilot testing. Its public demo link, supported platforms, and technical stack have not been published yet — they will be added here once confirmed.</p>
+            <ul class="feature-list">
+              <li>Status: in preparation for pilot testing</li>
+              <li>Public demo link: to be announced</li>
+              <li>Supported platforms and stack: to be documented when available</li>
+              <li>The web application is available today</li>
+            </ul>
+          </div>
+
+          <div class="placeholder-box">
+            <span class="placeholder-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </span>
+            <span class="placeholder-label">Desktop demo</span>
+            <h3>Coming soon</h3>
+            <p>The desktop edition is not publicly available yet. The demo link and platform details will appear here as soon as they are ready to share.</p>
+            <span class="placeholder-pill" data-crm-desktop-pending>In preparation — demo link to be announced</span>
+            <a class="btn btn--primary" href="/?service=crm-business-app#contact" target="_blank" rel="noopener noreferrer" data-crm-desktop-link hidden><span data-crm-desktop-label>Open desktop demo</span>
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--sm" href="/?service=crm-business-app#contact">Ask about the desktop edition</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Core features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">06</span>Core features</p>
+            <h2 class="section-title" id="features-title">What the CRM <span class="serif">actually does.</span></h2>
+          </div>
+          <p class="lead">Modules in the current build, grouped by the workflow they support — no placeholder screens and no wish list.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"/></svg>
+            </span>
+            <h3>Applications pipeline</h3>
+            <p>Public applications arrive with name, phone, course, branch, and note. Admins filter the list, update status, add a comment, and assign a group inline.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--reveal-delay:50ms">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <h3>Students &amp; groups</h3>
+            <p>Students belong to groups tied to a course, branch, teacher, schedule, room, and capacity. A group with enrolled students is protected from accidental deletion.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--reveal-delay:100ms">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+            </span>
+            <h3>Teachers &amp; accounts</h3>
+            <p>Admins create teacher profiles and issue, reset, or revoke login credentials. Teachers can only reach the groups they are assigned to.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+            </span>
+            <h3>Attendance tracking</h3>
+            <p>Daily attendance is marked per student or in bulk for a whole group, with date, group, and student filters plus percentages for follow-up.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--reveal-delay:50ms">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </span>
+            <h3>Payments &amp; finance</h3>
+            <p>Monthly payments are tracked per student and group with approve and cancel actions, while the dashboard sums revenue and charts it by month.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--reveal-delay:100ms">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <h3>Teacher workspace</h3>
+            <p>Teachers see their groups with student counts and pending applications, turn applicants into students with bulk login generation, and add or remove homework.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5ZM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            </span>
+            <h3>Student cabinet</h3>
+            <p>Students get a personal dashboard with their group and branch, teacher profile, classmates, homework and due dates, center news, and contact details.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--reveal-delay:50ms">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></svg>
+            </span>
+            <h3>Catalog &amp; news</h3>
+            <p>Admins manage branches, courses with monthly prices, and news with a publish switch. The public website reads all of it from the same API.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--reveal-delay:100ms">
+            <span class="feature-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+            </span>
+            <h3>Three languages, role guards</h3>
+            <p>The public site, portals, and admin panel all support Uzbek, Russian, and English. Routes and API endpoints are guarded by role and portal.</p>
+          </article>
+        </div>
+
+        <div class="scope-box reveal">
+          <div>
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+              Not included in this version
+            </h3>
+            <p>These sit outside the current scope, which focuses on the core management workflow. Each can be added later as a separate module.</p>
+            <div class="scope-list">
+              <span class="chip">Online payment gateways</span>
+              <span class="chip">File &amp; image uploads</span>
+              <span class="chip">Telegram notifications</span>
+              <span class="chip">Audit log</span>
+            </div>
+          </div>
+          <div>
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              Security model
+            </h3>
+            <p>Passwords are hashed with scrypt (16-byte salt, 64-byte key). Session tokens are 32 random bytes stored only as SHA-256 hashes and expire after 30 days. Admin accounts are capped at five, and the main admin is protected from blocking or deletion.</p>
+            <div class="chip-row">
+              <span class="chip">scrypt passwords</span>
+              <span class="chip">SHA-256 session hashes</span>
+              <span class="chip">30-day expiry</span>
+              <span class="chip">Max 5 admins</span>
+              <span class="chip">Protected main admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Stack -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">07</span>Technology</p>
+            <h2 class="section-title" id="stack-title">The stack behind <span class="serif">DDLC CRM.</span></h2>
+          </div>
+          <p class="lead">Every item below comes from the actual repository; anything not yet known is marked as pending rather than guessed.</p>
+        </div>
+
+        <dl class="stack-table reveal">
+          <div class="stack-row">
+            <dt>Frontend</dt>
+            <dd>
+              <div class="chip-row">
+                <span class="chip">React 18</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">React Router 6</span><span class="chip">Zustand</span><span class="chip">React Hook Form + Zod</span><span class="chip">i18next</span><span class="chip">Lucide icons</span>
+              </div>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Backend</dt>
+            <dd>
+              <div class="chip-row">
+                <span class="chip">Node.js 24</span><span class="chip">TypeScript</span><span class="chip">node:http</span><span class="chip">Zod</span><span class="chip">pg</span>
+              </div>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Database</dt>
+            <dd>
+              <div class="chip-row">
+                <span class="chip">Neon Postgres</span><span class="chip">Pooled connection</span><span class="chip">Auto-applied schema</span>
+              </div>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Auth &amp; security</dt>
+            <dd>
+              <div class="chip-row">
+                <span class="chip">scrypt password hashing</span><span class="chip">SHA-256 session hashes</span><span class="chip">30-day sessions</span><span class="chip">Role &amp; portal guards</span>
+              </div>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Deployment</dt>
+            <dd>
+              <div class="chip-row">
+                <span class="chip">Vercel</span><span class="chip">Two projects, one repo</span><span class="chip">Separate public &amp; admin builds</span><span class="chip">Serverless API function</span>
+              </div>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Desktop edition</dt>
+            <dd>
+              <span class="stack-pending">Stack to be confirmed — desktop edition in preparation</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+
+    <!-- 08 Status -->
+    <section class="section" id="status" aria-labelledby="status-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">08</span>Status &amp; next steps</p>
+            <h2 class="section-title" id="status-title">Built, tested, and <span class="serif">ready for a pilot.</span></h2>
+          </div>
+          <p class="lead">An honest snapshot of where the product stands today — and what a real rollout still needs.</p>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card status-card--ready reveal">
+            <h3>Ready today <span class="status-pill status-pill--pilot">Pilot-ready</span></h3>
+            <ul class="feature-list">
+              <li>Public website with courses, teachers, branches, news, and online applications</li>
+              <li>Admin CRM with 12 modules behind a login</li>
+              <li>Teacher and student portals with role-based entry</li>
+              <li>Node.js REST API on Neon Postgres</li>
+              <li>API test suite covering login, CRUD, enrollment, attendance, payments, and more</li>
+              <li>Two Vercel projects built from one repository</li>
+              <li>Starter catalog seeded with 2 branches and 20 courses</li>
+            </ul>
+          </div>
+
+          <div class="status-card reveal" style="--reveal-delay:80ms">
+            <h3>Before a real rollout <span class="status-pill">Pilot stage</span></h3>
+            <ul class="feature-list">
+              <li>Configure production environment variables (database URL, public site URL)</li>
+              <li>Load the center's real branches, courses, teachers, and groups in the admin panel</li>
+              <li>Run the pilot with staff and students, then gather feedback</li>
+              <li>Publish the desktop edition demo, platforms, and stack details</li>
+              <li>Add out-of-scope modules — payments, uploads, notifications, audit log — if the pilot needs them</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="callout reveal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span><strong>Honest status:</strong> DDLC Education CRM is prepared for pilot testing with a real education center. It is not presented as adopted by customers, and no usage or revenue results are claimed until they exist.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" aria-labelledby="crm-cta-title">
+      <div class="container">
+        <div class="cta-band reveal">
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-num">Next</span>Build something similar</p>
+          <h2 id="crm-cta-title">Need a CRM shaped around <span class="serif">your workflow?</span></h2>
+          <p>I build custom CRM systems and business applications — from the public website and admin panel to secure portals, roles, and reporting. Tell me how your team works today, and I will suggest a realistic scope.</p>
+          <div class="cta-actions">
+            <a class="btn btn--primary btn--lg" href="/?service=crm-business-app#contact">Start a CRM conversation
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="/#projects">See all projects
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="case-next">
+          <a class="link-arrow" href="/#projects">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Back to all projects
+          </a>
+          <span>DDLC Education CRM — pilot-ready web app · desktop edition in preparation</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="/#top" aria-label="Fayzulloh Shukurov — back to homepage">
+            <span class="brand-mark" aria-hidden="true">FS</span>
+            <span class="brand-text">
+              <span class="brand-name">Fayzulloh Shukurov</span>
+              <span class="brand-role">Web Developer</span>
+            </span>
+          </a>
+          <p class="footer-blurb">Freelance web developer from Andijan, Uzbekistan — building modern websites, business applications, admin dashboards, and CRM systems for clients worldwide.</p>
+        </div>
+
+        <nav aria-label="Explore">
+          <h3 class="footer-title">Explore</h3>
+          <div class="footer-links">
+            <a href="/#about">About</a>
+            <a href="/#services">Services</a>
+            <a href="/#projects">Projects</a>
+            <a href="/crm">DDLC CRM case study</a>
+            <a href="/#stack">Tech stack</a>
+            <a href="/#process">Work process</a>
+          </div>
+        </nav>
+
+        <nav aria-label="Services">
+          <h3 class="footer-title">Services</h3>
+          <div class="footer-links">
+            <a href="/#services">Landing pages</a>
+            <a href="/#services">Business websites</a>
+            <a href="/#services">Personal portfolios</a>
+            <a href="/#services">Admin dashboards</a>
+            <a href="/#services">CRM &amp; business apps</a>
+            <a href="/#services">Fixes &amp; improvements</a>
+          </div>
+        </nav>
+
+        <nav aria-label="Connect">
+          <h3 class="footer-title">Connect</h3>
+          <div class="footer-links">
+            <a href="mailto:shukurovfayzullo83@gmail.com">Email</a>
+            <a href="https://t.me/utkrvc11" target="_blank" rel="noopener noreferrer">Telegram
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a href="https://github.com/Shukurov2009" target="_blank" rel="noopener noreferrer">GitHub
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a href="https://www.instagram.com/utkrvc.09" target="_blank" rel="noopener noreferrer">Instagram
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a href="/#contact">Start a project</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>© 2026 Fayzulloh Shukurov. All rights reserved.</span>
+          <span class="footer-views" id="vcw" hidden>· Page views: <b id="vc">0</b></span>
+        </div>
+        <span class="footer-note">Built with care — and a little AI-assisted speed.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

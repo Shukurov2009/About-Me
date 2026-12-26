@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDUPOINT | Educational Center</title>
+  <meta name="description" content="EDUPOINT educational center: courses, teachers and contact details.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top">EDU<span>POINT</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#teachers">Teachers</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#faq">FAQ</a>
+        <a class="button button--small" href="#contact">Contact us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1>Learn with a clear point to aim for.</h1>
+          <p>Small-group courses in languages, maths and technology, with a plan that shows you what comes next.</p>
+          <div class="actions">
+            <a class="button" href="#courses">Explore courses</a>
+            <a class="button button--ghost" href="#contact">Book a trial lesson</a>
+          </div>
+        </div>
+        <div class="timetable">
+          <h2>A week at EDUPOINT <small>Sample schedule</small></h2>
+          <ul>
+            <li><b>Mon</b><span>General English</span><time>15:00</time></li>
+            <li><b>Tue</b><span>Mathematics</span><time>16:30</time></li>
+            <li><b>Thu</b><span>Web development</span><time>17:00</time></li>
+            <li><b>Sat</b><span>IELTS practice</span><time>10:00</time></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container split">
+        <h2>A place to ask questions and practise</h2>
+        <div>
+          <p class="lead">EDUPOINT is an educational center where students build skills step by step, with guidance from their teachers.</p>
+          <ul class="checklist">
+            <li>A starting-level check before you join a group</li>
+            <li>Lessons built around practice and feedback</li>
+            <li>Regular progress updates for students and parents</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses (filtered by script.js) -->
+    <section class="section section--tint" id="courses">
+      <div class="container">
+        <h2>Courses</h2>
+        <p class="note">Demo course list. Replace with your actual programmes.</p>
+        <div class="filters" role="group" aria-label="Filter courses">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="language" aria-pressed="false">Languages</button>
+          <button class="chip" type="button" data-filter="stem" aria-pressed="false">Maths and tech</button>
+        </div>
+        <div class="grid">
+          <article class="card" data-category="language">
+            <h3>General English</h3>
+            <p>Speaking, reading, listening and writing from beginner level upwards.</p>
+            <button class="text-button" type="button" data-course="General English">Ask about English</button>
+          </article>
+          <article class="card" data-category="language">
+            <h3>IELTS preparation</h3>
+            <p>Exam strategies, timed practice and feedback on writing and speaking.</p>
+            <button class="text-button" type="button" data-course="IELTS preparation">Ask about IELTS</button>
+          </article>
+          <article class="card" data-category="stem">
+            <h3>Mathematics</h3>
+            <p>Strong foundations and problem solving for school and entrance exams.</p>
+            <button class="text-button" type="button" data-course="Mathematics">Ask about maths</button>
+          </article>
+          <article class="card" data-category="stem">
+            <h3>Web development</h3>
+            <p>HTML, CSS and JavaScript through small projects you can show.</p>
+            <button class="text-button" type="button" data-course="Web development">Ask about coding</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teachers: placeholders until real profiles are available -->
+    <section class="section" id="teachers">
+      <div class="container">
+        <h2>Teachers</h2>
+        <p class="note">Demo profiles. Add real names, photos and qualifications.</p>
+        <div class="grid">
+          <article class="card teacher"><div class="avatar" aria-hidden="true">EN</div><h3>Teacher name</h3><p>English and IELTS</p></article>
+          <article class="card teacher"><div class="avatar" aria-hidden="true">MA</div><h3>Teacher name</h3><p>Mathematics</p></article>
+          <article class="card teacher"><div class="avatar" aria-hidden="true">WD</div><h3>Teacher name</h3><p>Web development</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements: clearly marked demo content -->
+    <section class="section section--navy" id="achievements">
+      <div class="container">
+        <h2>Student achievements</h2>
+        <p class="note">Demo examples, not real student results.</p>
+        <div class="grid">
+          <article class="card"><span class="badge">Demo</span><h3>Exam goal reached</h3><p>A student reaches their target score after a preparation course.</p></article>
+          <article class="card"><span class="badge">Demo</span><h3>First website launched</h3><p>A learner publishes a personal portfolio built in class.</p></article>
+          <article class="card"><span class="badge">Demo</span><h3>Confident presentation</h3><p>A student gives their first short talk in English.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ accordion -->
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <h2>Frequently asked questions</h2>
+        <p class="note">Sample answers. Check them against your center’s policies.</p>
+        <div class="faq">
+          <h3><button type="button" aria-expanded="false" aria-controls="answer-1" id="question-1">How do I know which level to join?</button></h3>
+          <div class="faq__answer" id="answer-1" role="region" aria-labelledby="question-1"><p>We start with a short level check and then suggest a suitable group.</p></div>
+          <h3><button type="button" aria-expanded="false" aria-controls="answer-2" id="question-2">Can I try a lesson first?</button></h3>
+          <div class="faq__answer" id="answer-2" role="region" aria-labelledby="question-2"><p>Send a request through the contact form to ask about a trial lesson.</p></div>
+          <h3><button type="button" aria-expanded="false" aria-controls="answer-3" id="question-3">How much do courses cost?</button></h3>
+          <div class="faq__answer" id="answer-3" role="region" aria-labelledby="question-3"><p>Fees depend on the course and schedule. Contact us for current prices.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--tint" id="contact">
+      <div class="container split">
+        <div>
+          <h2>Contact us</h2>
+          <p class="lead">Tell us what you would like to learn.</p>
+          <address>Address: [your address]<br>Phone: [your phone number]<br>Email: [your email]<br>Hours: [your opening hours]</address>
+        </div>
+        <form class="card form" id="contact-form">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required pattern=".*\S.*" title="Enter your name">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required pattern="(?=(\D*\d){7}).*" title="Enter a phone number with at least 7 digits">
+          <label for="course">Course</label>
+          <select id="course" name="course">
+            <option>Not sure yet</option>
+            <option>General English</option>
+            <option>IELTS preparation</option>
+            <option>Mathematics</option>
+            <option>Web development</option>
+          </select>
+          <button class="button" type="submit" disabled>Send request</button>
+          <noscript><p>Please enable JavaScript to use this form.</p></noscript>
+          <p class="note">Demo form: nothing is sent or stored.</p>
+          <p class="form__status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo" href="#top">EDU<span>POINT</span></a>
+      <p>© <span id="year">2026</span> EDUPOINT. All rights reserved.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

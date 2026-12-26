@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "functions": {
     "api/bot.js": { "maxDuration": 60 }
   }

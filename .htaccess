@@ -1,0 +1,7 @@
+# Apache fallback for static mirrors (Vercel uses vercel.json "cleanUrls" instead).
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^crm/?$ crm.html [L]
+</IfModule>

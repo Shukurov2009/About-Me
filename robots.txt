@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://about-me-kohl-theta.vercel.app/sitemap.xml
