@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DDLC Education CRM — Case Study | Fayzulloh Shukurov</title>
-  <meta name="description" content="Case study of DDLC Education CRM: a pilot-ready education center platform with a public website, admin CRM, teacher and student portals — built with React, TypeScript, Node.js, and Neon Postgres.">
+  <title data-i18n="crm.meta.title">DDLC Education CRM — Case Study | Fayzulloh Shukurov</title>
+  <meta name="description" content="Case study of DDLC Education CRM: a pilot-ready education center platform with a public website, admin CRM, teacher and student portals — built with React, TypeScript, Node.js, and Neon Postgres." data-i18n-attr="content:crm.meta.desc">
   <meta name="author" content="Fayzulloh Shukurov">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#070910">
@@ -14,8 +14,8 @@
   <!-- Open Graph / social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fayzulloh Shukurov — Portfolio">
-  <meta property="og:title" content="DDLC Education CRM — Case Study | Fayzulloh Shukurov">
-  <meta property="og:description" content="A pilot-ready CRM for an education center: public website, admin back office, teacher and student portals on one shared API and Neon Postgres database.">
+  <meta property="og:title" content="DDLC Education CRM — Case Study | Fayzulloh Shukurov" data-i18n-attr="content:crm.meta.ogTitle">
+  <meta property="og:description" content="A pilot-ready CRM for an education center: public website, admin back office, teacher and student portals on one shared API and Neon Postgres database." data-i18n-attr="content:crm.meta.ogDesc">
   <meta property="og:url" content="https://about-me-kohl-theta.vercel.app/crm">
   <meta property="og:image" content="https://about-me-kohl-theta.vercel.app/assets/img/projects/ddlc-crm.jpg">
   <meta property="og:image:width" content="1440">
@@ -23,15 +23,15 @@
   <meta property="og:image:alt" content="DDLC Education CRM public website homepage">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DDLC Education CRM — Case Study">
-  <meta name="twitter:description" content="Pilot-ready education center CRM: public website, admin panel, and teacher and student portals on one shared backend.">
+  <meta name="twitter:title" content="DDLC Education CRM — Case Study" data-i18n-attr="content:crm.meta.twTitle">
+  <meta name="twitter:description" content="Pilot-ready education center CRM: public website, admin panel, and teacher and student portals on one shared backend." data-i18n-attr="content:crm.meta.twDesc">
   <meta name="twitter:image" content="https://about-me-kohl-theta.vercel.app/assets/img/projects/ddlc-crm.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{var q=new URLSearchParams(location.search).get('lang');var l=(q||localStorage.getItem('lang')||'').toLowerCase();if(l==='uz'||l==='en'||l==='ru')document.documentElement.lang=l;}catch(e){}</script>
 
   <script type="application/ld+json">
   {
@@ -73,10 +73,15 @@
         <a href="/#process">Process</a>
       </nav>
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:aria.language">
+          <button type="button" class="lang-btn" data-lang="uz" aria-pressed="false">UZ</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
         <a class="btn btn--primary btn--sm header-cta" href="/#contact">Let's talk
           <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-i18n-skip>
           <span></span><span></span>
         </button>
       </div>
@@ -89,6 +94,14 @@
         <a class="is-active" href="/crm" aria-current="page">CRM case study <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         <a href="/#stack">Tech stack <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         <a href="/#process">Work process <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <div class="mobile-lang">
+          <span class="mobile-lang-label" data-i18n="aria.language">Language</span>
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:aria.language">
+            <button type="button" class="lang-btn" data-lang="uz" aria-pressed="false">UZ</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          </div>
+        </div>
         <a class="btn btn--primary btn--block" href="/#contact">Contact me
           <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
@@ -177,14 +190,14 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-num">01</span>Overview</p>
-            <h2 class="section-title" id="overview-title">One system for a <span class="serif">growing education center.</span></h2>
+            <h2 class="section-title" id="overview-title" data-i18n-html="crm.overview.title">One system for a <span class="serif">growing education center.</span></h2>
           </div>
           <p class="lead">DDLC Education CRM replaces scattered spreadsheets and chat threads with a single product: a public website that brings in applications, and a back office that runs the center behind it.</p>
         </div>
 
         <div class="overview-grid">
           <div class="overview-copy reveal">
-            <p>DDLC Education CRM is a full-stack management platform for an education center. It combines four connected experiences in one product: a <strong>public website</strong>, an <strong>admin CRM</strong>, a <strong>teacher portal</strong>, and a <strong>student portal</strong>.</p>
+            <p data-i18n-html="crm.overview.p1">DDLC Education CRM is a full-stack management platform for an education center. It combines four connected experiences in one product: a <strong>public website</strong>, an <strong>admin CRM</strong>, a <strong>teacher portal</strong>, and a <strong>student portal</strong>.</p>
             <p>The public website presents the center's courses, branches, teachers, and news, and collects online applications. Those applications land directly in the admin panel, where staff filter them, update their status, add comments, and convert them into students assigned to a group.</p>
             <p>Teachers get their own workspace for groups, applications, and homework, while students see their group, teacher, classmates, assignments, and center news. Every interface reads and writes through the same REST API and Neon Postgres database.</p>
           </div>
@@ -227,7 +240,7 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-num">02</span>Problem &amp; users</p>
-            <h2 class="section-title" id="problem-title">Built around the people who <span class="serif">run the center.</span></h2>
+            <h2 class="section-title" id="problem-title" data-i18n-html="crm.problem.title">Built around the people who <span class="serif">run the center.</span></h2>
           </div>
           <p class="lead">An education center juggles applications, enrollment, schedules, attendance, and payments at the same time. Each role needs a different slice of that picture — and a simple way to act on it.</p>
         </div>
@@ -277,7 +290,7 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-num">03</span>Architecture</p>
-            <h2 class="section-title" id="architecture-title">Clean layers, <span class="serif">one source of truth.</span></h2>
+            <h2 class="section-title" id="architecture-title" data-i18n-html="crm.arch.title">Clean layers, <span class="serif">one source of truth.</span></h2>
           </div>
           <p class="lead">A clear split between the interfaces, the API, and the database keeps the system understandable and lets the public website and admin panel deploy independently.</p>
         </div>
@@ -286,7 +299,7 @@
           <div class="arch-node reveal">
             <span class="arch-kicker">Clients</span>
             <h3>Role-based web apps</h3>
-            <p>One React 18 + TypeScript codebase builds both the public website and the admin panel, with Tailwind CSS for UI, i18next for UZ / RU / EN, React Router, Zustand, and React Hook Form + Zod for forms.</p>
+            <p>One React 18 + TypeScript codebase builds both the public website and the admin panel, with Tailwind CSS for UI, React Router, Zustand, and Zod for forms.</p>
             <div class="chip-row">
               <span class="chip">Public website</span><span class="chip">Admin panel (separate build)</span><span class="chip">Teacher portal</span><span class="chip">Student portal</span>
             </div>
@@ -299,7 +312,7 @@
           <div class="arch-node reveal" style="--reveal-delay:70ms">
             <span class="arch-kicker">API</span>
             <h3>Node.js 24 REST API</h3>
-            <p>A TypeScript API built on <code>node:http</code> with Zod request validation. Passwords are hashed with scrypt, and random session tokens are stored only as SHA-256 hashes with a 30-day lifetime.</p>
+            <p data-i18n-html="crm.arch.apiP">A TypeScript API built on <code>node:http</code> with Zod request validation. Passwords are hashed with scrypt, and random session tokens are stored only as SHA-256 hashes with a 30-day lifetime.</p>
             <div class="chip-row">
               <span class="chip">REST /api/v1</span><span class="chip">Zod validation</span><span class="chip">Role &amp; portal guards</span><span class="chip">scrypt + hashed sessions</span>
             </div>
@@ -337,9 +350,9 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-num">04</span>Web application</p>
-            <h2 class="section-title" id="web-title">A public website and a <span class="serif">private back office.</span></h2>
+            <h2 class="section-title" id="web-title" data-i18n-html="crm.web.title">A public website and a <span class="serif">private back office.</span></h2>
           </div>
-          <p class="lead">Two builds from one repository: the public site on <strong>ddlc-crm.vercel.app</strong> and the admin panel on <strong>ddlc-admin.vercel.app</strong>. The public site has no admin link and no admin UI.</p>
+          <p class="lead" data-i18n-html="crm.web.lead">Two builds from one repository: the public site on <strong>ddlc-crm.vercel.app</strong> and the admin panel on <strong>ddlc-admin.vercel.app</strong>. The public site has no admin link and no admin UI.</p>
         </div>
 
         <div class="shots-grid">
@@ -351,7 +364,7 @@
               </div>
               <img class="shot-img" src="/assets/img/projects/ddlc-crm.jpg" width="1440" height="900" alt="DDLC Education public website homepage with a dark navy hero and course search" loading="lazy" decoding="async">
             </div>
-            <figcaption class="shot-cap"><strong>Public website — homepage</strong>Hero, course finder, teachers, branches, latest news, and an apply call to action — open to everyone without a login.</figcaption>
+            <figcaption class="shot-cap" data-i18n-html="crm.shot.cap1"><strong>Public website — homepage</strong>Hero, course finder, teachers, branches, latest news, and an apply call to action — open to everyone without a login.</figcaption>
           </figure>
 
           <figure class="shot reveal" style="--reveal-delay:80ms">
@@ -362,7 +375,7 @@
               </div>
               <img class="shot-img" src="/assets/img/projects/ddlc-courses.jpg" width="1440" height="900" alt="DDLC Education courses page listing programs with monthly prices and an apply button" loading="lazy" decoding="async">
             </div>
-            <figcaption class="shot-cap"><strong>Courses &amp; pricing</strong>Every course loads from the API with its direction and monthly price, and visitors can apply straight from the catalog.</figcaption>
+            <figcaption class="shot-cap" data-i18n-html="crm.shot.cap2"><strong>Courses &amp; pricing</strong>Every course loads from the API with its direction and monthly price, and visitors can apply straight from the catalog.</figcaption>
           </figure>
         </div>
 
@@ -413,7 +426,7 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-num">05</span>Desktop edition</p>
-            <h2 class="section-title" id="desktop-title">A desktop companion, <span class="serif">in preparation.</span></h2>
+            <h2 class="section-title" id="desktop-title" data-i18n-html="crm.desktop.title">A desktop companion, <span class="serif">in preparation.</span></h2>
           </div>
           <p class="lead">DDLC CRM is designed as a web + desktop product. The web application is built and pilot-ready; the desktop edition is being prepared for pilot testing alongside it.</p>
         </div>
@@ -454,7 +467,7 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-num">06</span>Core features</p>
-            <h2 class="section-title" id="features-title">What the CRM <span class="serif">actually does.</span></h2>
+            <h2 class="section-title" id="features-title" data-i18n-html="crm.features.title">What the CRM <span class="serif">actually does.</span></h2>
           </div>
           <p class="lead">Modules in the current build, grouped by the workflow they support — no placeholder screens and no wish list.</p>
         </div>
@@ -571,7 +584,7 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-num">07</span>Technology</p>
-            <h2 class="section-title" id="stack-title">The stack behind <span class="serif">DDLC CRM.</span></h2>
+            <h2 class="section-title" id="stack-title" data-i18n-html="crm.stack.title">The stack behind <span class="serif">DDLC CRM.</span></h2>
           </div>
           <p class="lead">Every item below comes from the actual repository; anything not yet known is marked as pending rather than guessed.</p>
         </div>
@@ -581,7 +594,7 @@
             <dt>Frontend</dt>
             <dd>
               <div class="chip-row">
-                <span class="chip">React 18</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">React Router 6</span><span class="chip">Zustand</span><span class="chip">React Hook Form + Zod</span><span class="chip">i18next</span><span class="chip">Lucide icons</span>
+                <span class="chip">React 18</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">React Router 6</span><span class="chip">Zustand</span><span class="chip">Lucide icons</span>
               </div>
             </dd>
           </div>
@@ -634,7 +647,7 @@
         <div class="section-head reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-num">08</span>Status &amp; next steps</p>
-            <h2 class="section-title" id="status-title">Built, tested, and <span class="serif">ready for a pilot.</span></h2>
+            <h2 class="section-title" id="status-title" data-i18n-html="crm.status.title">Built, tested, and <span class="serif">ready for a pilot.</span></h2>
           </div>
           <p class="lead">An honest snapshot of where the product stands today — and what a real rollout still needs.</p>
         </div>
@@ -667,7 +680,7 @@
 
         <p class="callout reveal">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          <span><strong>Honest status:</strong> DDLC Education CRM is prepared for pilot testing with a real education center. It is not presented as adopted by customers, and no usage or revenue results are claimed until they exist.</span>
+          <span data-i18n-html="crm.status.callout"><strong>Honest status:</strong> DDLC Education CRM is prepared for pilot testing with a real education center. It is not presented as adopted by customers, and no usage or revenue results are claimed until they exist.</span>
         </p>
       </div>
     </section>
@@ -677,7 +690,7 @@
       <div class="container">
         <div class="cta-band reveal">
           <p class="eyebrow eyebrow--center"><span class="eyebrow-num">Next</span>Build something similar</p>
-          <h2 id="crm-cta-title">Need a CRM shaped around <span class="serif">your workflow?</span></h2>
+          <h2 id="crm-cta-title" data-i18n-html="crm.cta.title">Need a CRM shaped around <span class="serif">your workflow?</span></h2>
           <p>I build custom CRM systems and business applications — from the public website and admin panel to secure portals, roles, and reporting. Tell me how your team works today, and I will suggest a realistic scope.</p>
           <div class="cta-actions">
             <a class="btn btn--primary btn--lg" href="/?service=crm-business-app#contact">Start a CRM conversation
@@ -766,6 +779,7 @@
   </footer>
 
   <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/i18n.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
